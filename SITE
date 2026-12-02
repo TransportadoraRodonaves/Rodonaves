@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=f8469974-9a56-4ea4-8bd3-3055fdbb2db1
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liberar acesso | Rodonaves</title>
+    <style>
+      :root {
+        --yellow: #0754a5;
+        --blue: #0754a5;
+        --blue-dark: #063f7d;
+        --ink: #24252a;
+        --muted: #737782;
+        --line: #e6e8ee;
+        --surface: #ffffff;
+        --soft: #f5f7fb;
+        --green: #00a650;
+        --pix-color: #00bdae;
+        --shadow: 0 18px 45px rgba(36, 37, 42, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--ink);
+        background: var(--soft);
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .app {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #0754a5 0%, #063f7d 100%);
+      }
+
+      .hero {
+        padding: 28px 20px 24px;
+      }
+
+      .brand-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 2px solid rgba(36, 37, 42, 0.12);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.5);
+        box-shadow: inset 0 -8px 18px rgba(255, 255, 255, 0.28);
+      }
+
+      .handshake {
+        position: relative;
+        width: 27px;
+        height: 18px;
+      }
+
+      .handshake::before,
+      .handshake::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        width: 18px;
+        height: 10px;
+        border: 3px solid var(--blue);
+        border-radius: 10px;
+        transform: rotate(24deg);
+      }
+
+      .handshake::before {
+        left: 0;
+        border-right: 0;
+      }
+
+      .handshake::after {
+        right: 0;
+        border-left: 0;
+        transform: rotate(-24deg);
+      }
+
+      .brand-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: 16px;
+        line-height: 1.1;
+        font-weight: 800;
+      }
+
+      .brand-subtitle {
+        margin: 3px 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .avatar {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        color: #ffffff;
+        background: var(--blue);
+        font-weight: 800;
+      }
+
+      .hero h1 {
+        max-width: 350px;
+        margin: 30px 0 8px;
+        color: #ffffff;
+        font-size: 30px;
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        max-width: 350px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 15px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+
+      main {
+        padding: 0 16px 26px;
+      }
+
+      .access-card {
+        margin-top: -12px;
+        padding: 18px;
+        border: 1px solid rgba(230, 232, 238, 0.85);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 8px;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 5px rgba(0, 166, 80, 0.12);
+      }
+
+      .access-card h2 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.16;
+      }
+
+      .qr {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        flex: 0 0 auto;
+        width: 54px;
+        height: 54px;
+        padding: 7px;
+        border-radius: 8px;
+        background: #eef4ff;
+      }
+
+      .qr span {
+        border-radius: 2px;
+        background: var(--blue);
+      }
+
+      .qr span:nth-child(2),
+      .qr span:nth-child(4),
+      .qr span:nth-child(8) {
+        opacity: 0.3;
+      }
+
+      .field {
+        margin-top: 18px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fafbff;
+      }
+
+      .lock {
+        position: relative;
+        width: 18px;
+        height: 16px;
+        border-radius: 4px;
+        background: var(--blue);
+      }
+
+      .lock::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: -9px;
+        width: 10px;
+        height: 12px;
+        border: 3px solid var(--blue);
+        border-bottom: 0;
+        border-radius: 9px 9px 0 0;
+      }
+
+      .input-wrap input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        color: var(--ink);
+        background: transparent;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .primary {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 16px;
+        border: 0;
+        border-radius: 8px;
+        color: #ffffff;
+        background: var(--blue);
+        font-size: 16px;
+        font-weight: 800;
+        box-shadow: 0 12px 24px rgba(52, 131, 250, 0.28);
+        cursor: pointer;
+      }
+
+      .primary:active {
+        transform: translateY(1px);
+        background: var(--blue-dark);
+      }
+
+      .secondary {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 8px;
+        border: 0;
+        border-radius: 8px;
+        color: var(--blue);
+        background: rgba(52, 131, 250, 0.1);
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .screen {
+        display: none;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .processing-screen,
+      .approved-screen {
+        min-height: calc(100vh - 80px);
+        padding: 40px 22px 28px;
+        text-align: center;
+      }
+
+      .loader-wrap {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 132px;
+        height: 132px;
+        margin: 0 auto 28px;
+      }
+
+      .loader-ring {
+        position: absolute;
+        inset: 0;
+        border: 10px solid rgba(52, 131, 250, 0.13);
+        border-top-color: var(--blue);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      .timer {
+        display: grid;
+        place-items: center;
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        color: var(--blue);
+        background: #ffffff;
+        box-shadow: 0 10px 28px rgba(36, 37, 42, 0.12);
+        font-size: 30px;
+        font-weight: 900;
+      }
+
+      .processing-screen h2,
+      .approved-screen h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.15;
+      }
+
+      .processing-screen p,
+      .approved-screen p {
+        margin: 0 auto;
+        max-width: 310px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+
+      .progress-track {
+        width: min(100%, 300px);
+        height: 8px;
+        margin: 28px auto 0;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #dce7ff;
+      }
+
+      .progress-bar {
+        width: 45%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--blue);
+        animation: loadingBar 1.35s ease-in-out infinite;
+      }
+
+      .approved-screen {
+        display: none;
+        min-height: max(100vh, 844px);
+        color: #ffffff;
+        background: linear-gradient(180deg, #00a650 0%, #087f42 100%);
+      }
+
+      .approved-screen.active {
+        display: block;
+      }
+
+      .approved-badge {
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 20px;
+        border: 5px solid rgba(255, 255, 255, 0.28);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+      }
+
+      .check {
+        width: 44px;
+        height: 24px;
+        border-left: 7px solid #ffffff;
+        border-bottom: 7px solid #ffffff;
+        transform: rotate(-45deg) translate(3px, -2px);
+      }
+
+      .approved-screen p {
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .approved-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        margin: 0 0 14px;
+        padding: 0 14px;
+        border-radius: 999px;
+        color: #087f42;
+        background: #ffffff;
+        font-size: 11px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Card do Pix Atualizado */
+      .approval-notice {
+        width: min(100%, 330px);
+        margin: 24px auto 0;
+        padding: 20px 18px;
+        border-radius: 12px;
+        background: #ffffff;
+        text-align: left;
+        color: var(--ink);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .pix-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .pix-header strong {
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .pix-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: rgba(0, 189, 174, 0.12);
+        color: var(--pix-color);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .approval-notice span.desc {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+
+      .pix-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .pix-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .pix-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f8fafc;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-copy-pix {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 48px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--blue);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+      }
+
+      .btn-copy-pix:active {
+        transform: scale(0.98);
+        background: var(--blue-dark);
+      }
+
+      .btn-copy-pix.copied {
+        background: var(--green);
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes loadingBar {
+        0% {
+          transform: translateX(-110%);
+        }
+
+        100% {
+          transform: translateX(235%);
+        }
+      }
+
+      .steps {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 58px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .step-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        color: var(--blue);
+        background: rgba(52, 131, 250, 0.11);
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .step-text strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 14px;
+      }
+
+      .step-text span {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.25;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        margin-top: 20px;
+        padding: 9px 12px 12px;
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav-item {
+        display: grid;
+        place-items: center;
+        gap: 5px;
+        min-height: 50px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .nav-item.active {
+        color: var(--blue);
+      }
+
+      .nav-icon {
+        width: 22px;
+        height: 22px;
+        border: 2px solid currentColor;
+        border-radius: 7px;
+      }
+
+      .nav-item:nth-child(2) .nav-icon {
+        border-radius: 50%;
+      }
+
+      .nav-item:nth-child(3) .nav-icon {
+        border-radius: 4px;
+        transform: rotate(45deg);
+      }
+
+      @media (min-width: 520px) {
+        body {
+          display: grid;
+          place-items: center;
+          padding: 24px;
+          background: #dfe5f1;
+        }
+
+        .app {
+          width: 390px;
+          min-height: 844px;
+          overflow: hidden;
+          border-radius: 28px;
+          box-shadow: 0 28px 80px rgba(20, 25, 40, 0.22);
+        }
+
+        .processing-screen {
+          min-height: 764px;
+        }
+        .approved-screen {
+          min-height: 844px;
+        }
+        .brand-mark .brand-icon {
+  width: 32px;  /* Ajuste a largura como preferir */
+  height: 32px; /* Ajuste a altura como preferir */
+  object-fit: contain; /* Garante que a imagem não fique esticada */
+}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <section id="homeScreen" class="screen active">
+      <header>
+        <section class="hero">
+          <div class="brand-row">
+            <div class="brand">
+              <div class="brand-mark" aria-hidden="true"><strong style="color:var(--blue);font-size:24px">R</strong></div>
+              <div>
+                <p class="brand-title">Rodonaves</p>
+                <p class="brand-subtitle">Acesso ao aplicativo</p>
+              </div>
+            </div>
+          </div>
+
+          <h1>Liberação do aplicativo Rodonaves</h1>
+          <p>Digite o Número do Pedido para solicitar o acesso.</p>
+        </section>
+      </header>
+
+      <main>
+        <section class="access-card" aria-labelledby="access-title">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow"><span class="dot"></span> pronto para validar</span>
+              <h2 id="access-title">Acesso Para Cliente</h2>
+            </div>
+            <div class="qr" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <form id="accessForm">
+            <div class="field">
+              <label for="code">CPF ou CNPJ autorizado</label>
+              <div class="input-wrap">
+                <span class="lock" aria-hidden="true"></span>
+                <input
+                  id="code"
+                  name="code"
+                  inputmode="text"
+                  maxlength="18"
+                  placeholder="Digite o Número de Pedido"
+                />
+              </div>
+            </div>
+
+            <button class="primary" type="submit">Liberar acesso</button>
+          </form>
+        </section>
+
+        <ul class="steps" aria-label="Etapas da liberação">
+          <li>
+            <span class="step-icon">1</span>
+            <span class="step-text">
+              <strong>Liberação para acesso</strong>
+              <span>Converse com a equipe tirar suas dúvidas.</span>
+            </span>
+          </li>
+          <li>
+            <span class="step-icon">2</span>
+            <span class="step-text">
+              <strong>Pedido Pronto Para Coleta</strong>
+              <span>Valide o Pagamento antes de permitir a Coleta.</span>
+            </span>
+          </li>
+          <li>
+            <span class="step-icon">3</span>
+            <span class="step-text">
+              <strong>Acesso liberado</strong>
+              <span>O status fica disponível para acompanhamento.</span>
+            </span>
+          </li>
+        </ul>
+
+        <nav class="bottom-nav" aria-label="Navegação principal">
+          <a class="nav-item active" href="#">
+            <span class="nav-icon" aria-hidden="true"></span>
+            Início
+          </a>
+          <a class="nav-item" href="#">
+            <span class="nav-icon" aria-hidden="true"></span>
+            Acessos
+          </a>
+          <a class="nav-item" href="#">
+            <span class="nav-icon" aria-hidden="true"></span>
+            Conta
+          </a>
+        </nav>
+      </main>
+      </section>
+
+      <section id="processingScreen" class="screen processing-screen" aria-live="polite">
+        <div class="loader-wrap" aria-hidden="true">
+          <div class="loader-ring"></div>
+          <div class="timer"><span id="timerValue">10</span></div>
+        </div>
+        <h2>Solicitação em andamento</h2>
+        <p>Aguarde enquanto sua solicitação de acesso é processada.</p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar"></div>
+        </div>
+      </section>
+
+      <section id="approvedScreen" class="approved-screen" aria-live="polite">
+        <div class="approved-badge" aria-hidden="true">
+          <div class="check"></div>
+        </div>
+        <span class="approved-pill">Solicitação registrada</span>
+        <h2>Etapa de pagamento</h2>
+        <p>Confira os dados da cobrança antes de efetuar o pagamento.</p>
+
+<div class="approval-notice">
+          <div class="pix-header">
+            <strong>Taxa obrigatória</strong>
+            <span class="pix-tag">◆ Pix Instantâneo</span>
+          </div>
+          <span class="desc">
+            Para concluir a solicitação, efetue o pagamento de <strong>R$ 1,00</strong>, referente à taxa gerenciadora de risco.
+          </span>
+          <div style="margin-bottom: 12px;">
+            <span style="display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px;">Favorecido</span>
+            <strong style="font-size: 13px; color: var(--ink);">Rodonaves</strong>
+          </div>
+          <div class="pix-box">
+            <div class="pix-input-wrap">
+              <input type="text" id="pixKey" value="44.914.992/0001-38" readonly class="pix-input" />
+            </div>
+            <button type="button" id="copyPixBtn" class="btn-copy-pix">
+              <span>Copiar chave Pix</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const form = document.querySelector("#accessForm");
+      const cnpjInput = document.querySelector("#code");
+      const homeScreen = document.querySelector("#homeScreen");
+      const processingScreen = document.querySelector("#processingScreen");
+      const approvedScreen = document.querySelector("#approvedScreen");
+      const timerValue = document.querySelector("#timerValue");
+      let countdownInterval;
+      const approvalStorageKey = "accessPreApprovedTest2";
+
+      function showScreen(screen) {
+        homeScreen.classList.remove("active");
+        processingScreen.classList.remove("active");
+        approvedScreen.classList.remove("active");
+        screen.classList.add("active");
+      }
+
+      function startApprovalFlow() {
+        let seconds = 10;
+        timerValue.textContent = seconds;
+        showScreen(processingScreen);
+
+        clearInterval(countdownInterval);
+        countdownInterval = setInterval(() => {
+          seconds -= 1;
+          timerValue.textContent = seconds;
+
+          if (seconds <= 0) {
+            clearInterval(countdownInterval);
+            localStorage.setItem(approvalStorageKey, "true");
+            showScreen(approvedScreen);
+          }
+        }, 1000);
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!cnpjInput.value.trim()) {
+          cnpjInput.focus();
+          return;
+        }
+
+        startApprovalFlow();
+      });
+
+      if (localStorage.getItem(approvalStorageKey) === "true") {
+        showScreen(approvedScreen);
+      }
+
+      const copyPixBtn = document.querySelector("#copyPixBtn");
+      const pixKeyInput = document.querySelector("#pixKey");
+
+      copyPixBtn.addEventListener("click", () => {
+        pixKeyInput.select();
+        navigator.clipboard.writeText(pixKeyInput.value);
+        
+        copyPixBtn.classList.add("copied");
+        copyPixBtn.querySelector("span").textContent = "✓ Chave Copiada!";
+        
+        setTimeout(() => {
+          copyPixBtn.classList.remove("copied");
+          copyPixBtn.querySelector("span").textContent = "Copiar chave Pix";
+        }, 2500);
+      });
+    </script>
+  </body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="f8469974-9a56-4ea4-8bd3-3055fdbb2db1" data-app-host="app.netlify.com" data-account-tier="free"></script>
